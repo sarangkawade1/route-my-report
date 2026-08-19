@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as NewRouteImport } from './routes/new'
 import { Route as ComplaintsIndexRouteImport } from './routes/complaints.index'
 import { Route as ComplaintsIdRouteImport } from './routes/complaints.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewRoute = NewRouteImport.update({
+  id: '/new',
+  path: '/new',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComplaintsIndexRoute = ComplaintsIndexRouteImport.update({
@@ -31,30 +37,34 @@ const ComplaintsIdRoute = ComplaintsIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/new': typeof NewRoute
   '/complaints/$id': typeof ComplaintsIdRoute
   '/complaints/': typeof ComplaintsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/new': typeof NewRoute
   '/complaints/$id': typeof ComplaintsIdRoute
   '/complaints': typeof ComplaintsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/new': typeof NewRoute
   '/complaints/$id': typeof ComplaintsIdRoute
   '/complaints/': typeof ComplaintsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/complaints/$id' | '/complaints/'
+  fullPaths: '/' | '/new' | '/complaints/$id' | '/complaints/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/complaints/$id' | '/complaints'
-  id: '__root__' | '/' | '/complaints/$id' | '/complaints/'
+  to: '/' | '/new' | '/complaints/$id' | '/complaints'
+  id: '__root__' | '/' | '/new' | '/complaints/$id' | '/complaints/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  NewRoute: typeof NewRoute
   ComplaintsIdRoute: typeof ComplaintsIdRoute
   ComplaintsIndexRoute: typeof ComplaintsIndexRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/new': {
+      id: '/new'
+      path: '/new'
+      fullPath: '/new'
+      preLoaderRoute: typeof NewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/complaints/': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  NewRoute: NewRoute,
   ComplaintsIdRoute: ComplaintsIdRoute,
   ComplaintsIndexRoute: ComplaintsIndexRoute,
 }
