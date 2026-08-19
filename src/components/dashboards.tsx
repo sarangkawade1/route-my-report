@@ -154,7 +154,7 @@ export function RoleDashboard() {
           subtitle={
             role === "Committee Head"
               ? `You are the head of this committee. Assign work, resolve cases, or escalate to SAC. Committee SLA is ${committee.slaDays} days.`
-              `You are handling cases assigned to you. Committee SLA is ${committee.slaDays} days.`
+              : `You are handling cases assigned to you. Committee SLA is ${committee.slaDays} days.`
           }
         />
         <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
