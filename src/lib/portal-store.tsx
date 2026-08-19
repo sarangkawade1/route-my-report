@@ -46,7 +46,7 @@ export function PortalProvider({ children }: { children: ReactNode }) {
   const value = useMemo<PortalContextValue>(() => {
     const actor = identity.name;
 
-    const touch = (id: string, patch: Partial<Complaint>, entry: { action: string; note?: string }) =>
+    const touch = (id: string, patch: Partial<Complaint>, action: string, note?: string) =>
       setComplaints((prev) =>
         prev.map((c) =>
           c.id === id
@@ -54,19 +54,27 @@ export function PortalProvider({ children }: { children: ReactNode }) {
                 ...c,
                 ...patch,
                 updatedAt: new Date().toISOString(),
-                timeline: [...c.timeline, { at: new Date().toISOString(), actor, ...entry }],
+                timeline: [
+                  ...c.timeline,
+                  {
+                    at: new Date().toISOString(),
+                    actor,
+                    action,
+                    ...(note ? { note } : {}),
+                  },
+                ],
               }
             : c,
         ),
       );
 
     const visibleComplaints = complaints.filter((c) => {
-      if (role === "Student") return c.raisedBy === identity.name || c.anonymous === false ? c.raisedBy === identity.name : false;
+      if (role === "Student") return c.raisedBy === identity.name;
       if (role === "Committee Member" || role === "Committee Head")
         return c.committee === ROLE_IDENTITY[role].committee;
-      if (role === "SAC") return true;
       return true;
     });
+
 
     return {
       role,
