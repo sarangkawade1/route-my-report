@@ -110,12 +110,12 @@ export function PortalProvider({ children }: { children: ReactNode }) {
         return id;
       },
       setStatus: (id, status, note) =>
-        touch(id, { status, escalated: status === "Escalated" }, { action: `Status set to ${status}`, note }),
+        touch(id, { status, escalated: status === "Escalated" }, `Status set to ${status}`, note),
       assign: (id, member) =>
-        touch(id, { assignee: member, status: "In Progress" }, { action: `Assigned to ${member}` }),
-      escalate: (id, note) =>
-        touch(id, { status: "Escalated", escalated: true }, { action: "Escalated to SAC", note }),
-      addNote: (id, note) => touch(id, {}, { action: "Added an update", note }),
+        touch(id, { assignee: member, status: "In Progress" }, `Assigned to ${member}`),
+      escalate: (id, note) => touch(id, { status: "Escalated", escalated: true }, "Escalated to SAC", note),
+      addNote: (id, note) => touch(id, {}, "Added an update", note),
+
     };
   }, [complaints, identity, role]);
 
