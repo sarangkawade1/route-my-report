@@ -17,7 +17,7 @@ export const Route = createFileRoute("/analytics")({
       { property: "og:description", content: description },
     ],
   }),
-  component: Analytics;
+  component: Analytics,
 });
 
 const PIE_COLORS = [
