@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnalyticsRouteImport } from './routes/analytics'
 import { Route as NewRouteImport } from './routes/new'
 import { Route as ComplaintsIndexRouteImport } from './routes/complaints.index'
 import { Route as ComplaintsIdRouteImport } from './routes/complaints.$id'
@@ -17,6 +18,11 @@ import { Route as ComplaintsIdRouteImport } from './routes/complaints.$id'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalyticsRoute = AnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewRoute = NewRouteImport.update({
@@ -37,12 +43,14 @@ const ComplaintsIdRoute = ComplaintsIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
   '/new': typeof NewRoute
   '/complaints/$id': typeof ComplaintsIdRoute
   '/complaints/': typeof ComplaintsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
   '/new': typeof NewRoute
   '/complaints/$id': typeof ComplaintsIdRoute
   '/complaints': typeof ComplaintsIndexRoute
@@ -50,20 +58,28 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
   '/new': typeof NewRoute
   '/complaints/$id': typeof ComplaintsIdRoute
   '/complaints/': typeof ComplaintsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/new' | '/complaints/$id' | '/complaints/'
+  fullPaths: '/' | '/analytics' | '/new' | '/complaints/$id' | '/complaints/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/new' | '/complaints/$id' | '/complaints'
-  id: '__root__' | '/' | '/new' | '/complaints/$id' | '/complaints/'
+  to: '/' | '/analytics' | '/new' | '/complaints/$id' | '/complaints'
+  id:
+    | '__root__'
+    | '/'
+    | '/analytics'
+    | '/new'
+    | '/complaints/$id'
+    | '/complaints/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnalyticsRoute: typeof AnalyticsRoute
   NewRoute: typeof NewRoute
   ComplaintsIdRoute: typeof ComplaintsIdRoute
   ComplaintsIndexRoute: typeof ComplaintsIndexRoute
@@ -76,6 +92,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analytics': {
+      id: '/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AnalyticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/new': {
@@ -104,6 +127,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnalyticsRoute: AnalyticsRoute,
   NewRoute: NewRoute,
   ComplaintsIdRoute: ComplaintsIdRoute,
   ComplaintsIndexRoute: ComplaintsIndexRoute,
