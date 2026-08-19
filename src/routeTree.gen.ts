@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ComplaintsIndexRouteImport } from './routes/complaints.index'
+import { Route as ComplaintsIdRouteImport } from './routes/complaints.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,30 +23,39 @@ const ComplaintsIndexRoute = ComplaintsIndexRouteImport.update({
   path: '/complaints/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComplaintsIdRoute = ComplaintsIdRouteImport.update({
+  id: '/complaints/$id',
+  path: '/complaints/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/complaints/$id': typeof ComplaintsIdRoute
   '/complaints/': typeof ComplaintsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/complaints/$id': typeof ComplaintsIdRoute
   '/complaints': typeof ComplaintsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/complaints/$id': typeof ComplaintsIdRoute
   '/complaints/': typeof ComplaintsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/complaints/'
+  fullPaths: '/' | '/complaints/$id' | '/complaints/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/complaints'
-  id: '__root__' | '/' | '/complaints/'
+  to: '/' | '/complaints/$id' | '/complaints'
+  id: '__root__' | '/' | '/complaints/$id' | '/complaints/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ComplaintsIdRoute: typeof ComplaintsIdRoute
   ComplaintsIndexRoute: typeof ComplaintsIndexRoute
 }
 
@@ -65,11 +75,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComplaintsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/complaints/$id': {
+      id: '/complaints/$id'
+      path: '/complaints/$id'
+      fullPath: '/complaints/$id'
+      preLoaderRoute: typeof ComplaintsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ComplaintsIdRoute: ComplaintsIdRoute,
   ComplaintsIndexRoute: ComplaintsIndexRoute,
 }
 export const routeTree = rootRouteImport
